@@ -21,10 +21,28 @@
             <a href="{% url 'invoice-list' %}">Invoices</a>
             <a href="{% url 'invoice-summary' %}">Invoice Summary</a>
             <div class="nav-title">ACCOUNT</div>
+            
+            {% if user.is_authenticated %}
+            
             <a href="{% url 'profile-page' %}">My Profile</a>
+            
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="sidebar-logout">
+                    Logout
+                </button>
+            </form>
+            
+            {% else %}
+            
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+            
+            {% endif %}
+            
             <a href="/admin/">Django Admin</a>
-        </nav>
-    </aside>
+            </nav>
+            </aside>
 
     <main class="main">
         <header class="topbar">
@@ -48,5 +66,7 @@
         </section>
     </main>
 </div>
+{% block extra_js %}
+{% endblock %}
 </body>
 </html>

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}
+Login Successful
+{% endblock %}
+
+
+{% block content %}
+
+<div class="auth-container text-center">
+
+    <h2>Login Successful</h2>
+
+    <p>
+        Redirecting to dashboard...
+    </p>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script>
+
+    // Store JWT tokens
+    localStorage.setItem(
+        "access_token",
+        "{{ access_token|escapejs }}"
+    );
+
+    localStorage.setItem(
+        "refresh_token",
+        "{{ refresh_token|escapejs }}"
+    );
+
+    // Get requested URL
+    const nextUrl = "{{ next_url|escapejs }}";
+
+    // Redirect
+    if (nextUrl) {
+        window.location.href = nextUrl;
+    } else {
+        window.location.href = "{% url 'home' %}";
+    }
+
+</script>
+
+{% endblock %}
