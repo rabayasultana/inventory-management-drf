@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Invoice {{ item.invoice_number }}{% endblock %}
+{% block page_title %}Invoice {{ item.invoice_number }}{% endblock %}
+{% block content %}
+<div class="panel invoice">
+<div class="invoice-header"><div><h2>{{ item.invoice_number }}</h2><p>{{ item.created_at|date:"F d, Y H:i" }}</p></div><strong>{{ item.total }}</strong></div>
+<hr>
+<div class="detail-grid">
+<div><span>Customer</span><strong>{{ item.customer.name }}</strong></div>
+<div><span>Product</span><strong>{{ item.product.name }}</strong></div>
+<div><span>Quantity</span><strong>{{ item.quantity }}</strong></div>
+<div><span>Unit Price</span><strong>{{ item.price }}</strong></div>
+<div><span>Created By</span><strong>{{ item.created_by.username }}</strong></div>
+</div>
+<a class="btn secondary" href="{% url 'invoice-list' %}">Back</a>
+</div>
+{% endblock %}

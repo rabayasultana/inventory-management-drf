@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Inventory Management System{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="brand">Inventory<span>MS</span></div>
+        <nav>
+            <a href="{% url 'home' %}">Dashboard</a>
+            <div class="nav-title">CUSTOMERS</div>
+            <a href="{% url 'category-list' %}">Customer Categories</a>
+            <a href="{% url 'customer-list' %}">Customers</a>
+            <div class="nav-title">INVENTORY</div>
+            <a href="{% url 'product-list' %}">Products</a>
+            <div class="nav-title">INVOICES</div>
+            <a href="{% url 'invoice-list' %}">Invoices</a>
+            <a href="{% url 'invoice-summary' %}">Invoice Summary</a>
+            <div class="nav-title">ACCOUNT</div>
+            <a href="{% url 'profile-page' %}">My Profile</a>
+            <a href="/admin/">Django Admin</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h1>{% block page_title %}Inventory Management System{% endblock %}</h1>
+                <p class="muted">Django REST Framework + Web UI</p>
+            </div>
+            {% if user.is_authenticated %}
+            <div class="user-chip">{{ user.username }}</div>
+            {% endif %}
+        </header>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <section class="content">
+            {% block content %}{% endblock %}
+        </section>
+    </main>
+</div>
+</body>
+</html>

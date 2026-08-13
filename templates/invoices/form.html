@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Create Invoice{% endblock %}
+{% block page_title %}Create Invoice{% endblock %}
+{% block content %}
+<div class="panel form-panel"><form method="post">{% csrf_token %}
+<div class="form-grid">
+<label>Invoice Number<input name="invoice_number" required placeholder="INV-001"></label>
+<label>Customer<select name="customer" required><option value="">-- Select Customer --</option>{% for c in customers %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></label>
+<label>Product<select name="product" required>{% for p in products %}<option value="{{ p.id }}">{{ p.name }} — Stock: {{ p.quantity }}</option>{% endfor %}</select></label>
+<label>Quantity<input type="number" min="1" name="quantity" required></label>
+<label>Price<input type="number" min="0.01" step="0.01" name="price" placeholder="Leave as product price if using API"></label>
+</div>
+<p class="muted">Creating an invoice automatically reduces product stock.</p>
+<button class="btn">Create Invoice</button> <a class="btn secondary" href="{% url 'invoice-list' %}">Cancel</a>
+</form></div>
+{% endblock %}

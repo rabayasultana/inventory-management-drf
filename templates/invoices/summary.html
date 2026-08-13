@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Invoice Summary{% endblock %}
+{% block page_title %}Invoice Summary{% endblock %}
+{% block content %}
+<div class="cards">
+<div class="stat-card"><span>Total Invoices</span><strong>{{ total_invoices }}</strong></div>
+<div class="stat-card"><span>Total Sales</span><strong>{{ total_sales }}</strong></div>
+<div class="stat-card"><span>Total Products Sold</span><strong>{{ total_products_sold }}</strong></div>
+</div>
+<div class="panel"><h2>Report</h2><p>This summary is calculated from all invoices stored in the database.</p></div>
+{% endblock %}

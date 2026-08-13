@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Invoices{% endblock %}
+{% block page_title %}Invoices{% endblock %}
+{% block content %}
+<div class="toolbar"><a class="btn" href="{% url 'invoice-create' %}">+ Create Invoice</a><a class="btn secondary" href="{% url 'invoice-summary' %}">View Summary</a></div>
+<div class="panel"><table><tr><th>Invoice</th><th>Customer</th><th>Product</th><th>Qty</th><th>Price</th><th>Total</th><th>Date</th><th>Actions</th></tr>
+{% for item in items %}<tr><td><a href="{% url 'invoice-detail' item.id %}">{{ item.invoice_number }}</a></td><td>{{ item.customer.name }}</td><td>{{ item.product.name }}</td><td>{{ item.quantity }}</td><td>{{ item.price }}</td><td><strong>{{ item.total }}</strong></td><td>{{ item.created_at|date:"Y-m-d H:i" }}</td><td><form class="inline" method="post" action="{% url 'invoice-delete' item.id %}">{% csrf_token %}<button class="link-danger">Delete</button></form></td></tr>{% empty %}<tr><td colspan="8">No invoices found.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block page_title %}My Profile{% endblock %}
+{% block content %}
+<div class="panel form-panel">
+<form method="post">
+{% csrf_token %}
+<div class="form-grid">
+<label>Username<input value="{{ user.username }}" disabled></label>
+<label>Email<input name="email" type="email" value="{{ user.email }}"></label>
+<label>First Name<input name="first_name" value="{{ user.first_name }}"></label>
+<label>Last Name<input name="last_name" value="{{ user.last_name }}"></label>
+<label>Phone<input name="phone" value="{{ profile.phone }}"></label>
+<label>Company Name<input name="company_name" value="{{ profile.company_name }}"></label>
+<label class="full">Address<textarea name="address">{{ profile.address }}</textarea></label>
+</div>
+<button class="btn" type="submit">Update Profile</button>
+</form>
+</div>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Customers{% endblock %}
+{% block page_title %}Customers{% endblock %}
+{% block content %}
+<div class="toolbar"><a class="btn" href="{% url 'customer-create' %}">+ Add Customer</a></div>
+<div class="panel"><table><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Category</th><th>Actions</th></tr>
+{% for item in items %}<tr><td>{{ item.id }}</td><td>{{ item.name }}</td><td>{{ item.email|default:"-" }}</td><td>{{ item.phone|default:"-" }}</td><td>{{ item.category|default:"-" }}</td><td><a href="{% url 'customer-edit' item.id %}">Edit</a> <form class="inline" method="post" action="{% url 'customer-delete' item.id %}">{% csrf_token %}<button class="link-danger">Delete</button></form></td></tr>{% empty %}<tr><td colspan="6">No customers found.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}
