@@ -86,7 +86,7 @@ class Invoice(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     def save(self, *args, **kwargs):
-        self.total = Decimal(self.quantity) * self.price
+        self.total = Decimal(str(self.quantity)) * Decimal(str(self.price))
         super().save(*args, **kwargs)
 
     def __str__(self):
