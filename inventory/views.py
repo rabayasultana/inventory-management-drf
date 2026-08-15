@@ -7,7 +7,7 @@ from .serializers import (
     UserProfileSerializer, CustomerCategorySerializer,
     CustomerSerializer, ProductSerializer, InvoiceSerializer
 )
-from .permissions import IsOwnerOrReadOnly
+from .permissions import IsAuthenticatedOrReadOnly
 
 
 class ProfileView(generics.RetrieveUpdateAPIView):
@@ -22,43 +22,43 @@ class ProfileView(generics.RetrieveUpdateAPIView):
 class CustomerCategoryListCreateView(generics.ListCreateAPIView):
     queryset = CustomerCategory.objects.all()
     serializer_class = CustomerCategorySerializer
-    permission_classes = [IsOwnerOrReadOnly]
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
 
 class CustomerCategoryDetailView(generics.RetrieveUpdateDestroyAPIView):
     queryset = CustomerCategory.objects.all()
     serializer_class = CustomerCategorySerializer
-    permission_classes = [IsOwnerOrReadOnly]
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
 
 class CustomerListCreateView(generics.ListCreateAPIView):
     queryset = Customer.objects.select_related("category").all()
     serializer_class = CustomerSerializer
-    permission_classes = [IsOwnerOrReadOnly]
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
 
 class CustomerDetailView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Customer.objects.all()
     serializer_class = CustomerSerializer
-    permission_classes = [IsOwnerOrReadOnly]
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
 
 class ProductListCreateView(generics.ListCreateAPIView):
     queryset = Product.objects.all()
     serializer_class = ProductSerializer
-    permission_classes = [IsOwnerOrReadOnly]
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
 
 class ProductDetailView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Product.objects.all()
     serializer_class = ProductSerializer
-    permission_classes = [IsOwnerOrReadOnly]
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
 
 class InvoiceListCreateView(generics.ListCreateAPIView):
     queryset = Invoice.objects.select_related("customer", "product", "created_by").all()
     serializer_class = InvoiceSerializer
-    permission_classes = [IsOwnerOrReadOnly]
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
     def perform_create(self, serializer):
         invoice = serializer.save(created_by=self.request.user)
@@ -70,11 +70,12 @@ class InvoiceListCreateView(generics.ListCreateAPIView):
 class InvoiceDetailView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Invoice.objects.select_related("customer", "product", "created_by").all()
     serializer_class = InvoiceSerializer
-    permission_classes = [IsOwnerOrReadOnly]
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
 
 class InvoiceSummaryView(APIView):
-    permission_classes = [permissions.IsAuthenticated]
+    # permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [IsAuthenticatedOrReadOnly]
 
     def get(self, request):
         invoice_qs = Invoice.objects.all()

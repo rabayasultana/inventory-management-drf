@@ -38,7 +38,7 @@ def profile_page(request):
 def category_list(request):
     return render(request, "categories/list.html", {"items": CustomerCategory.objects.all()})
 
-
+@login_required
 def category_create(request):
     if request.method == "POST":
         name = request.POST.get("name", "").strip()
@@ -51,7 +51,7 @@ def category_create(request):
             return redirect("category-list")
     return render(request, "categories/form.html", {"title": "Add Customer Category"})
 
-
+@login_required
 def category_edit(request, pk):
     item = get_object_or_404(CustomerCategory, pk=pk)
     if request.method == "POST":
@@ -62,7 +62,7 @@ def category_edit(request, pk):
         return redirect("category-list")
     return render(request, "categories/form.html", {"title": "Edit Customer Category", "item": item})
 
-
+@login_required
 def category_delete(request, pk):
     item = get_object_or_404(CustomerCategory, pk=pk)
     if request.method == "POST":
@@ -74,7 +74,7 @@ def category_delete(request, pk):
 def customer_list(request):
     return render(request, "customers/list.html", {"items": Customer.objects.select_related("category").all()})
 
-
+@login_required
 def customer_create(request):
     categories = CustomerCategory.objects.all()
     if request.method == "POST":
@@ -89,7 +89,7 @@ def customer_create(request):
         return redirect("customer-list")
     return render(request, "customers/form.html", {"title": "Add Customer", "categories": categories})
 
-
+@login_required
 def customer_edit(request, pk):
     item = get_object_or_404(Customer, pk=pk)
     categories = CustomerCategory.objects.all()
@@ -104,7 +104,7 @@ def customer_edit(request, pk):
         return redirect("customer-list")
     return render(request, "customers/form.html", {"title": "Edit Customer", "item": item, "categories": categories})
 
-
+@login_required
 def customer_delete(request, pk):
     item = get_object_or_404(Customer, pk=pk)
     if request.method == "POST":
@@ -116,7 +116,7 @@ def customer_delete(request, pk):
 def product_list(request):
     return render(request, "products/list.html", {"items": Product.objects.all()})
 
-
+@login_required
 def product_create(request):
     if request.method == "POST":
         Product.objects.create(
@@ -130,7 +130,7 @@ def product_create(request):
         return redirect("product-list")
     return render(request, "products/form.html", {"title": "Add Product"})
 
-
+@login_required
 def product_edit(request, pk):
     item = get_object_or_404(Product, pk=pk)
     if request.method == "POST":
@@ -144,7 +144,7 @@ def product_edit(request, pk):
         return redirect("product-list")
     return render(request, "products/form.html", {"title": "Edit Product", "item": item})
 
-
+@login_required
 def product_delete(request, pk):
     item = get_object_or_404(Product, pk=pk)
     if request.method == "POST":
@@ -153,7 +153,7 @@ def product_delete(request, pk):
     return redirect("product-list")
 
 
-@login_required
+# @login_required
 def invoice_list(request):
     return render(request, "invoices/list.html", {
         "items": Invoice.objects.select_related("customer", "product", "created_by").all()
@@ -205,7 +205,7 @@ def invoice_delete(request, pk):
     return redirect("invoice-list")
 
 
-@login_required
+# @login_required
 def invoice_summary(request):
     invoices = Invoice.objects.all()
     context = {
