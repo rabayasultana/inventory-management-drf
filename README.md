@@ -63,19 +63,14 @@ python manage.py makemigrations
 python manage.py migrate
 ```
 
-## Database Dump
-
-```markdown
 ### PostgreSQL Database Restore
 
 The PostgreSQL custom-format database dump is available at:
 
-```text
 database/inventory_db.dump
 
 ```bash
 sudo -u postgres createdb inventory_db
-
 sudo -u postgres pg_restore \
     -d inventory_db \
     inventory_db.dump
